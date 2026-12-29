@@ -341,7 +341,7 @@ python -m pip install -r requirements.txt --force-reinstall
 
 ### Database Errors
 ```powershell
-# Delete database to reset (WARNING: loses all data)
+# Delete the local database to reset it (WARNING: permanently loses all expense and budget data)
 del %USERPROFILE%\.keerthi_expense_tracker\expenses.db
 ```
 
