@@ -86,25 +86,23 @@ A local-first personal finance dashboard for recording expenses, managing budget
 ```
 AI-Expense-Tracker/
 ├── app.py                 # Main Streamlit application
-├── requirements.txt       # Python dependencies
-├── README.md             # This file
-├── .gitignore            # Git ignore rules
-├── .env.example          # Environment variable template
-├── config.py             # Configuration management
-├── database.py           # SQLite database layer
-├── expense_service.py    # Expense business logic
-├── analytics.py          # Analytics & chart generation
-├── ai_service.py         # NVIDIA Nemotron integration
-├── assets/
-│   ├── README.md         # Asset documentation
-│   ├── keerthi.jpg       # Creator photo (optional)
-│   └── gowtham.jpg       # Developer photo (optional)
+├── requirements.txt       # Runtime dependencies
+├── README.md              # Project documentation
+├── .env.example           # Environment variable template
+├── config.py              # Application configuration
+├── database.py            # SQLite database layer
+├── expense_service.py     # Expense and budget business logic
+├── analytics.py           # Analytics and Plotly charts
+├── ai_service.py          # NVIDIA Nemotron integration
+├── runtime.txt            # Python runtime for hosting
 ├── .streamlit/
-│   └── config.toml       # Streamlit configuration
+│   └── config.toml        # Streamlit configuration
+├── docs/
+│   └── index.html         # Static project page
 └── tests/
-    ├── test_database.py  # Database tests
-    ├── test_analytics.py # Analytics tests
-    └── test_expenses.py  # Expense service tests
+    ├── test_database.py
+    ├── test_analytics.py
+    └── test_expenses.py
 ```
 
 ---
@@ -259,7 +257,7 @@ In the Streamlit Cloud dashboard:
 
 ### ⚠️ Important: Data Persistence on Cloud
 
-**Streamlit Community Cloud uses ephemeral storage.** The SQLite database will be **reset on every redeploy**.
+**Streamlit Community Cloud does not provide durable local-file storage for this SQLite database.** Data may be lost when the app restarts or is redeployed.
 
 For production use with persistent data:
 - Use a managed database (PostgreSQL, MySQL, etc.)
