@@ -2,10 +2,10 @@
 
 > **Understand Your Money. Improve Your Future.**
 
-A premium, modern personal expense tracker with AI-powered insights built with Streamlit, SQLite, and NVIDIA Nemotron.
+A local-first personal finance dashboard for recording expenses, managing budgets, exploring spending analytics, and generating optional AI insights with NVIDIA Nemotron. Built with Streamlit, Python, and SQLite.
 
-![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.32+-red.svg)
+![Python](https://img.shields.io/badge/Python-3.12-blue.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.38%2B-red.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)
 
@@ -70,11 +70,11 @@ A premium, modern personal expense tracker with AI-powered insights built with S
 
 | Component | Technology |
 |-----------|------------|
-| Web Framework | Streamlit 1.32+ |
+| Web Framework | Streamlit 1.38+ |
 | Language | Python 3.11+ |
 | Database | SQLite (local file) |
-| Data Analysis | Pandas 2.1+ |
-| Visualizations | Plotly 5.18+ |
+| Data Analysis | Pandas 2.2+ |
+| Visualizations | Plotly 5.24+ |
 | AI Integration | NVIDIA Nemotron API |
 | HTTP Client | Requests 2.31+ |
 | Testing | Pytest 7.4+ |
@@ -111,7 +111,7 @@ AI-Expense-Tracker/
 
 ## Prerequisites
 
-- **Python 3.11 or 3.12** (tested on 3.11, 3.12)
+- **Python 3.12** (the repository runtime configuration targets Python 3.12)
 - **Windows 10/11**, macOS, or Linux
 - **Git** for version control
 - **NVIDIA API Key** (optional, for AI insights) — get one at [build.nvidia.com](https://build.nvidia.com/)
@@ -239,7 +239,7 @@ Ensure your code is on GitHub (see above).
 ### 2. Deploy on Streamlit Cloud
 
 1. Go to [share.streamlit.io](https://share.streamlit.io/)
-3. Click **New app**
+2. Click **New app**
 4. Select your repository: `Gowtham1745/AI-Expense-Tracker`
 5. Branch: `main`
 6. Main file path: `app.py`
@@ -313,7 +313,7 @@ For production use with persistent data:
 |------------|---------|
 | **Single User** | No authentication; designed for personal use |
 | **No Encryption** | SQLite file is not encrypted |
-| **Cloud Data Loss** | Ephemeral storage on Streamlit Cloud |
+| **Cloud Data Loss** | Local SQLite files on ephemeral hosting may be lost when the app restarts or redeploys |
 | **No FX Conversion** | Currency display only, no exchange rates |
 | **AI Rate Limits** | NVIDIA API has rate limits |
 | **Model Availability** | Depends on NVIDIA's hosted models |
@@ -322,11 +322,11 @@ For production use with persistent data:
 
 ## Privacy & Security
 
-- 🔐 **No data leaves your machine** (except optional AI API calls)
+- 🔐 **Expense data stays in your local SQLite database** unless you enable AI insights, which send the relevant expense context to NVIDIA
 - 🔑 **API keys stored in environment/secrets** — never in code
 - 💾 **Local SQLite database** — you own your data
 - ⚠️ **Public deployments without auth are not secure** — don't store sensitive data on public URLs
-- 📝 **No telemetry or tracking** — completely offline-capable
+- 📝 **No application telemetry or tracking is implemented**\n- 🌐 **Core tracking works without an NVIDIA API key**; optional AI insights require an internet connection and send the selected expense context to NVIDIA for processing
 
 ---
 
