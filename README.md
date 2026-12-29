@@ -144,6 +144,12 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
+The requirements file contains runtime dependencies. To run the test suite, install the development test runner separately:
+
+```powershell
+python -m pip install pytest
+```
+
 ### 4. Configure Environment Variables
 
 ```powershell
@@ -310,6 +316,7 @@ For production use with persistent data:
 - 💾 **Local SQLite database** — you own your data
 - ⚠️ **Public deployments without auth are not secure** — don't store sensitive data on public URLs
 - 📝 **No application telemetry or tracking is implemented**
+- 🌐 **Core tracking works without an NVIDIA API key**; optional AI insights require internet access and send the selected expense context to NVIDIA for processing
 
 ---
 
