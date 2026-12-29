@@ -71,13 +71,13 @@ A local-first personal finance dashboard for recording expenses, managing budget
 | Component | Technology |
 |-----------|------------|
 | Web Framework | Streamlit 1.38+ |
-| Language | Python 3.11+ |
+| Language | Python 3.12 |
 | Database | SQLite (local file) |
 | Data Analysis | Pandas 2.2+ |
 | Visualizations | Plotly 5.24+ |
 | AI Integration | NVIDIA Nemotron API |
 | HTTP Client | Requests 2.31+ |
-| Testing | Pytest 7.4+ |
+| Testing | Pytest (development dependency) |
 
 ---
 
@@ -199,24 +199,9 @@ NVIDIA_MAX_TOKENS = 1024
 
 ---
 
-## GitHub Upload
+## GitHub Repository
 
-```powershell
-# Initialize git (if not already)
-git init
-
-# Add all files
-git add .
-
-# Commit
-git commit -m "Initial commit: Keerthi AI Expense Tracker"
-
-# Add remote (replace with your repo URL)
-git remote add origin https://github.com/Gowtham1745/AI-Expense-Tracker.git
-
-# Push
-git push -u origin main
-```
+The source code is maintained at [Gowtham1745/AI-Expense-Tracker](https://github.com/Gowtham1745/AI-Expense-Tracker). If you are setting up your own fork, create a repository on GitHub, add it as your Git remote, and push your branch.
 
 ### Files That Should NOT Be Committed
 
@@ -238,10 +223,10 @@ Ensure your code is on GitHub (see above).
 
 1. Go to [share.streamlit.io](https://share.streamlit.io/)
 2. Click **New app**
-4. Select your repository: `Gowtham1745/AI-Expense-Tracker`
-5. Branch: `main`
-6. Main file path: `app.py`
-7. Click **Deploy!**
+3. Select your repository: `Gowtham1745/AI-Expense-Tracker`
+4. Branch: `main`
+5. Main file path: `app.py`
+6. Click **Deploy!**
 
 ### 3. Configure Secrets
 
@@ -324,7 +309,7 @@ For production use with persistent data:
 - 🔑 **API keys stored in environment/secrets** — never in code
 - 💾 **Local SQLite database** — you own your data
 - ⚠️ **Public deployments without auth are not secure** — don't store sensitive data on public URLs
-- 📝 **No application telemetry or tracking is implemented**\n- 🌐 **Core tracking works without an NVIDIA API key**; optional AI insights require an internet connection and send the selected expense context to NVIDIA for processing
+- 📝 **No application telemetry or tracking is implemented**
 
 ---
 
@@ -342,7 +327,7 @@ python -m pip install -r requirements.txt --force-reinstall
 ### Database Errors
 ```powershell
 # Delete the local database to reset it (WARNING: permanently loses all expense and budget data)
-del %USERPROFILE%\.keerthi_expense_tracker\expenses.db
+Remove-Item "$HOME\.keerthi_expense_tracker\expenses.db"
 ```
 
 ### AI Not Working
